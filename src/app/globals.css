@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-delta: #e4002b;
+  --primary-delta-50: color-mix(in srgb, var(--primary-delta) 50%, white);
+  --primary-delta-10: color-mix(in srgb, var(--primary-delta) 10%, transparent);
+}
+
+@font-face {
+  font-family: "DanaFanumRegular";
+  src: url("./assets/fonts/dana-fanum-regular.woff2");
+  font-display: fallback;
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  width: 100% !important;
+  overflow: auto !important;
+}
+
+@media print {
+  .print-show {
+    display: block;
+  }
+}
+
+.ant-message {
+  @apply font-DanaFanumRegular;
+}
+
+.ant-form-item-explain-error {
+  text-align: left;
+}
+
+.ant-form-item-label {
+  height: 26px;
+}
+
+.ant-layout-sider-children [aria-hidden="true"] {
+  display: block !important;
+  height: 50px;
+}
+
+.quill {
+  background-color: white;
+}
+
+.ql-container,
+.ql-toolbar {
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.ql-container {
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  min-height: 300px;
+  height: auto !important;
+}
+
+.ql-toolbar {
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.quill {
+  --quill-border-color: var(--primary-delta);
+  --quill-shadow: 0 0 0 2px var(--primary-delta-10);
+}
+
+.quill:hover :is(.ql-toolbar, .ql-container) {
+  border-color: var(--quill-border-color) !important;
+}
+
+.quill:focus-within :is(.ql-toolbar, .ql-container) {
+  border-color: var(--quill-border-color) !important;
+  box-shadow: var(--quill-shadow);
+  outline: none;
+}
+
+.ant-form-item-has-error .quill .ql-toolbar,
+.ant-form-item-has-error .quill .ql-container {
+  border-color: var(--primary-delta) !important;
+}
+
+.ant-form-item-has-error .quill:not(:focus-within):hover .ql-toolbar,
+.ant-form-item-has-error .quill:not(:focus-within):hover .ql-container {
+  border-color: var(--primary-delta-50) !important;
+}
+
+.ant-form-item-has-error .quill:focus-within .ql-toolbar,
+.ant-form-item-has-error .quill:focus-within .ql-container {
+  box-shadow: 0 0 0 2px var(--primary-delta-10);
+  outline: none;
+  border-color: var(--primary-delta) !important;
+}
+
+.ql-toolbar.ql-snow .ql-formats {
+  margin: 0 3px !important;
+  background-color: var(--primary-delta-10);
+  border-radius: 3px;
+}
+
+.ql-snow {
+  --toolbar-active-color: var(--primary-delta);
+}
+
+.ql-snow
+  :is(
+    .ql-toolbar button:hover,
+    .ql-toolbar button:focus,
+    .ql-toolbar button.ql-active,
+    .ql-toolbar .ql-picker-label:hover,
+    .ql-toolbar .ql-picker-label.ql-active,
+    .ql-toolbar .ql-picker-item:hover,
+    .ql-toolbar .ql-picker-item.ql-selected
+  ) {
+  color: var(--toolbar-active-color) !important;
+}
+
+.ql-snow
+  :is(
+    .ql-toolbar button:hover .ql-fill,
+    .ql-toolbar button:focus .ql-fill,
+    .ql-toolbar button.ql-active .ql-fill,
+    .ql-toolbar .ql-picker-label:hover .ql-fill,
+    .ql-toolbar .ql-picker-label.ql-active .ql-fill,
+    .ql-toolbar .ql-picker-item:hover .ql-fill,
+    .ql-toolbar .ql-picker-item.ql-selected .ql-fill
+  ) {
+  fill: var(--toolbar-active-color) !important;
+}
+
+.ql-snow
+  :is(
+    .ql-toolbar button:hover .ql-stroke,
+    .ql-toolbar button:focus .ql-stroke,
+    .ql-toolbar button.ql-active .ql-stroke,
+    .ql-toolbar .ql-picker-label:hover .ql-stroke,
+    .ql-toolbar .ql-picker-label.ql-active .ql-stroke,
+    .ql-toolbar .ql-picker-item:hover .ql-stroke,
+    .ql-toolbar .ql-picker-item.ql-selected .ql-stroke
+  ) {
+  stroke: var(--toolbar-active-color) !important;
+}
+
+.ql-editor {
+  font-family: "DanaFanumRegular", sans-serif !important;
+  min-height: 300px;
+  height: auto !important;
+  max-height: none !important;
+  overflow-y: auto;
+}

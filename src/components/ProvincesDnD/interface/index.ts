@@ -1,0 +1,23 @@
+import { Dispatch } from "react";
+
+export interface IStatesData {
+  id: number;
+  name: string;
+  link: string;
+  location: Location;
+}
+
+export interface Location {
+  x: number;
+  y: number;
+}
+export interface IOptions {
+  label: string;
+  value: string;
+}
+
+export interface IProvincesDnDProp {
+  postLoading: boolean;
+  setPostLoading: Dispatch<boolean>;
+  reset: Function;
+}
